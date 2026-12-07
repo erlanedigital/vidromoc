@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Vidromoc — Vidraçaria em Montes Claros/MG</title>
+    <meta name="description" content="Vidromoc — vidraçaria no bairro Santa Lúcia, Montes Claros/MG. Portas e janelas Linha Suprema, box, guarda-corpo, pele de vidro e portas especiais em vidro temperado. WhatsApp (38) 99873-2200." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,200;0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#fbfbf8;
+        --concrete:#edece8;
+        --surface:#ffffff;
+        --ink:#1e2226;
+        --ink-soft:#5d646c;
+        --line:#ddd9cf;
+        --honey:#a87c3a;
+        --steel:#41617c;
+        --charcoal:#191d21;
+        color-scheme:light;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Jost",system-ui,sans-serif;font-weight:300;
+        font-size:17px;line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+      }
+      img,video{display:block;max-width:100%}
+      a{color:inherit}
+      button,a.btn{min-height:44px}
+      .wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+      @media (max-width:560px){.wrap{width:calc(100% - 32px)}}
+
+      /* ---------- CAPA · VÍDEO ---------- */
+      .hero{
+        position:relative;min-height:100svh;display:flex;align-items:flex-end;
+        overflow:hidden;color:#fff;isolation:isolate;
+        background:#cfd8dc url("assets/muse/image-01.jpg") center/cover no-repeat;
+      }
+      .hero-video{
+        position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:0;
+        opacity:0;transition:opacity 1.4s ease;
+      }
+      .hero-video.on{opacity:1}
+      .hero-dots{
+        position:absolute;right:clamp(20px,4vw,52px);bottom:clamp(38px,6vh,64px);z-index:3;
+        display:flex;gap:8px;
+      }
+      .hero-dot{
+        width:34px;height:26px;border:0;padding:0;background:none;cursor:pointer;position:relative;min-height:0;
+      }
+      .hero-dot::before{
+        content:"";position:absolute;left:0;right:0;top:12px;height:2px;
+        background:rgba(255,255,255,.4);transition:background .3s;
+      }
+      .hero-dot.on::before{background:#fff}
+      @media (max-width:700px){.hero-dots{display:none}}
+      @media (max-width:700px){
+        .hero-video{object-position:50% 42%}
+        .hero h1{font-size:clamp(2.5rem,12.5vw,7.2rem);letter-spacing:.14em}
+        .hero-city{letter-spacing:.3em}
+      }
+      .hero::after{
+        content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+        background:linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,0) 26%,rgba(255,255,255,0) 52%,rgba(16,24,31,.52) 100%);
+      }
+      .hero-top{
+        position:absolute;top:0;left:0;right:0;z-index:2;
+        display:flex;justify-content:space-between;align-items:center;
+        padding:26px clamp(20px,4vw,52px);
+        font-size:.74rem;font-weight:400;letter-spacing:.34em;text-transform:uppercase;
+        color:#fff;text-shadow:0 1px 14px rgba(10,20,28,.45);
+      }
+      .hero-top a{text-decoration:none;border-bottom:1px solid rgba(255,255,255,.65);padding-bottom:2px}
+      @media (max-width:560px){.hero-top{letter-spacing:.22em;font-size:.66rem}}
+      .hero-inner{position:relative;z-index:2;width:100%;padding:0 clamp(20px,4vw,52px) clamp(38px,6vh,64px)}
+      .hero-city{
+        margin:0 0 10px;font-size:.8rem;font-weight:400;
+        letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.92);
+        text-shadow:0 1px 12px rgba(10,20,28,.5);
+      }
+      .hero h1{
+        margin:0;font-weight:200;color:#fff;
+        font-size:clamp(3rem,11vw,7.2rem);line-height:1;
+        letter-spacing:.22em;text-indent:.02em;
+        text-shadow:0 2px 30px rgba(10,20,28,.35);
+      }
+      .hero-sub{
+        margin:18px 0 0;max-width:560px;font-size:clamp(1.02rem,2.4vw,1.22rem);
+        font-weight:300;color:rgba(255,255,255,.94);
+        text-shadow:0 1px 14px rgba(10,20,28,.55);
+      }
+      .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+      .btn{
+        display:inline-flex;align-items:center;gap:10px;padding:13px 28px;
+        text-decoration:none;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+        border:1px solid rgba(255,255,255,.85);color:#fff;background:rgba(255,255,255,.08);
+        backdrop-filter:blur(6px);cursor:pointer;font-family:"Jost",sans-serif;
+        transition:background .3s,color .3s;
+      }
+      .btn:hover{background:#fff;color:var(--ink)}
+      .btn-solid{background:#fff;color:var(--ink)}
+      .btn-solid:hover{background:rgba(255,255,255,.85)}
+      .btn-whats-hero{
+        background:rgba(25,29,33,.72);color:#fff;border-color:rgba(255,255,255,.85);
+        box-shadow:0 6px 18px rgba(16,24,31,.22);font-weight:500;
+        backdrop-filter:blur(6px);
+        padding:8px 16px;min-height:38px;gap:7px;
+        font-size:.7rem;letter-spacing:.18em;
+      }
+      .btn-whats-hero:hover{background:#fff;color:var(--ink);border-color:#fff}
+      .btn-whats-hero svg{width:15px;height:15px;flex:none}
+      .btn-whats{
+        display:inline-flex;align-items:center;gap:7px;padding:9px 20px;min-height:40px;
+        background:var(--ink);color:#fff;text-decoration:none;border:1px solid var(--ink);
+        font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;font-weight:500;
+        box-shadow:0 8px 20px rgba(30,40,48,.14);
+        transition:background .3s,transform .3s,box-shadow .3s,border-color .3s;
+      }
+      .btn-whats:hover{background:var(--honey);border-color:var(--honey);transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,40,48,.18)}
+      .btn-whats svg{width:16px;height:16px;flex:none}
+      .wa-float{
+        position:fixed;right:14px;bottom:14px;z-index:70;
+        display:inline-flex;align-items:center;gap:8px;
+        background:rgba(25,29,33,.92);color:#fff;text-decoration:none;
+        border:1px solid rgba(255,255,255,.16);
+        padding:10px 18px 10px 14px;border-radius:999px;min-height:42px;
+        font-size:.75rem;font-weight:500;letter-spacing:.07em;text-transform:uppercase;
+        box-shadow:0 8px 20px rgba(30,40,48,.20);
+        transition:transform .25s,background .25s,box-shadow .25s;
+      }
+      .wa-float:hover{background:var(--honey);transform:translateY(-1px);box-shadow:0 10px 24px rgba(30,40,48,.24)}
+      .wa-float svg{width:19px;height:19px;flex:none}
+      @media (max-width:560px){
+        .wa-float{right:10px;bottom:10px;padding:9px 15px 9px 12px;font-size:.71rem;min-height:40px}
+        .wa-float svg{width:18px;height:18px}
+      }
+
+      /* ---------- SEÇÕES ---------- */
+      section{padding:104px 0}
+      @media (max-width:640px){section{padding:72px 0}}
+      .kicker{
+        text-align:center;letter-spacing:.42em;text-transform:uppercase;text-indent:.42em;
+        font-size:.72rem;font-weight:500;color:var(--honey);margin:0 0 16px;
+      }
+      .sec-title{
+        text-align:center;font-size:clamp(1.9rem,5vw,3rem);font-weight:300;
+        letter-spacing:.06em;margin:0 auto 18px;line-height:1.2;max-width:760px;
+      }
+      .sec-lead{text-align:center;max-width:620px;margin:0 auto;color:var(--ink-soft);font-size:1.05rem}
+      .divider{width:56px;height:1px;background:var(--honey);margin:28px auto 0;opacity:.8}
+
+      /* ---------- SLIDESHOW · 05 VANTAGENS ---------- */
+      .vantagens{background:var(--bg);padding-bottom:0}
+      .stage{
+        position:relative;margin-top:54px;background:#0e1113;color:#fff;
+        aspect-ratio:16/8.2;min-height:480px;overflow:hidden;isolation:isolate;
+      }
+      @media (max-width:700px){.stage{aspect-ratio:auto;height:78svh;min-height:520px}}
+      .scene{
+        position:absolute;inset:0;opacity:0;visibility:hidden;pointer-events:none;
+      }
+      .scene.active{opacity:1;visibility:visible;pointer-events:auto}
+      .scene video,.scene .scene-img{
+        position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      }
+      .scene.active .scene-img{animation:kenburns 6.5s ease-out both}
+      @keyframes kenburns{from{transform:scale(1.01)}to{transform:scale(1.1)}}
+      .scene::after{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(180deg,rgba(10,16,20,.34) 0%,rgba(10,16,20,0) 34%,rgba(10,16,20,0) 72%,rgba(10,16,20,.30) 100%);
+      }
+      .scene-cap{
+        position:absolute;top:clamp(22px,4.5vw,52px);left:clamp(20px,4.5vw,56px);z-index:2;
+        max-width:min(620px,82%);
+      }
+      .scene-cap .n-title{
+        margin:0;font-weight:200;color:#fff;line-height:1.12;
+        font-size:clamp(1.7rem,4.6vw,3.1rem);letter-spacing:.05em;
+        text-shadow:0 2px 22px rgba(8,14,18,.5);
+      }
+      .scene-cap .n-sub{
+        margin:12px 0 0;font-size:clamp(.86rem,1.8vw,1rem);font-weight:300;
+        letter-spacing:.14em;color:rgba(255,255,255,.88);
+        text-shadow:0 1px 12px rgba(8,14,18,.55);
+      }
+      /* cartão de encerramento */
+      .scene-final{background:var(--charcoal);display:flex;align-items:center;justify-content:center;text-align:center}
+      .scene-final::after{display:none}
+      .final-inner{padding:32px 20px}
+      .final-inner .f-name{
+        margin:0;font-weight:200;color:#fff;letter-spacing:.34em;text-indent:.34em;
+        font-size:clamp(2rem,6.5vw,4.2rem);line-height:1.1;
+      }
+      .final-inner .f-rule{width:56px;height:1px;background:var(--honey);margin:26px auto}
+      .final-inner p{margin:0;color:rgba(255,255,255,.75);font-size:.92rem;letter-spacing:.26em;text-transform:uppercase}
+      .final-inner .f-tel{margin-top:12px;color:rgba(255,255,255,.55);letter-spacing:.18em;font-size:.88rem}
+      /* progresso + controles */
+      .stage-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 clamp(16px,3.5vw,44px) 20px}
+      .segments{display:flex;gap:6px}
+      .seg{
+        flex:1;height:2px;background:rgba(255,255,255,.32);border:0;padding:0;cursor:pointer;
+        position:relative;min-height:0;height:22px;background:none;
+      }
+      .seg::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.32)}
+      .seg .fill{
+        position:absolute;left:0;top:10px;height:2px;width:0;background:#fff;
+      }
+      .seg.done .fill{width:100%}
+      .seg.now .fill{transition:width 5s linear;width:100%}
+      .stage-controls{
+        display:flex;justify-content:space-between;align-items:center;margin-top:12px;
+      }
+      .stage-count{
+        font-size:.78rem;letter-spacing:.3em;color:rgba(255,255,255,.85);font-weight:400;
+      }
+      .stage-btns{display:flex;gap:8px}
+      .sbtn{
+        width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+        background:rgba(14,18,20,.28);color:#fff;cursor:pointer;
+        display:inline-flex;align-items:center;justify-content:center;
+        transition:background .3s;backdrop-filter:blur(4px);
+      }
+      .sbtn:hover{background:rgba(255,255,255,.9);color:var(--ink)}
+      .sbtn svg{width:17px;height:17px}
+
+      /* ---------- LINHA SUPREMA ---------- */
+      .suprema{
+        background:linear-gradient(180deg,var(--bg) 0%,var(--surface) 34%,var(--concrete) 135%);
+        overflow:hidden;
+      }
+      .suprema-grid{
+        display:grid;grid-template-columns:1.12fr .88fr;gap:0;
+        align-items:center;margin-top:60px;
+      }
+      @media (max-width:860px){.suprema-grid{grid-template-columns:1fr}}
+      .suprema-media{
+        position:relative;overflow:hidden;aspect-ratio:4/3.15;background:#dfe3e2;
+        box-shadow:0 34px 80px rgba(30,40,48,.20);
+      }
+      .suprema-media img{
+        width:100%;height:100%;object-fit:cover;
+        animation:drift 22s ease-in-out infinite alternate;
+      }
+      @keyframes drift{from{transform:scale(1.01)}to{transform:scale(1.09)}}
+      .suprema-media::after{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(200deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%,rgba(16,24,31,.20) 100%);
+      }
+      .suprema-chip{
+        position:absolute;left:18px;bottom:18px;z-index:2;
+        padding:9px 16px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);
+        font-size:.72rem;font-weight:500;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);
+        box-shadow:0 10px 26px rgba(30,40,48,.16);
+      }
+      .suprema-copy{
+        background:var(--surface);border:1px solid var(--line);
+        padding:clamp(28px,3.6vw,46px);margin-left:clamp(-56px,-3vw,-20px);
+        position:relative;z-index:2;box-shadow:0 24px 60px rgba(30,40,48,.12);
+      }
+      @media (max-width:860px){
+        .suprema-copy{margin-left:0;margin-top:-34px;margin-inline:14px}
+      }
+      .suprema-copy h3{font-size:clamp(1.5rem,3.2vw,2.05rem);font-weight:400;letter-spacing:.02em;margin:0 0 16px;line-height:1.28}
+      .suprema-copy p{color:var(--ink-soft);margin:0 0 18px}
+      .specs{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+      .specs li{
+        display:flex;justify-content:space-between;gap:20px;padding:14px 2px;
+        border-bottom:1px solid var(--line);font-size:.98rem;
+        transition:padding-left .35s ease,background .35s ease;
+      }
+      .specs li:hover{padding-left:10px;background:rgba(168,124,58,.05)}
+      .specs li b{font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:.76rem;color:var(--steel);padding-top:3px;white-space:nowrap}
+      .specs li span{text-align:right}
+      /* ---------- SERVIÇOS ---------- */
+      .services{background:var(--surface)}
+      .svc-grid{
+        margin:56px auto 0;list-style:none;padding:0;
+        display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+      }
+      @media (max-width:960px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:600px){.svc-grid{grid-template-columns:1fr}}
+      .svc-card{
+        position:relative;background:var(--bg);border:1px solid var(--line);
+        overflow:hidden;display:flex;flex-direction:column;
+        transition:transform .55s cubic-bezier(.19,1,.22,1),box-shadow .55s cubic-bezier(.19,1,.22,1);
+      }
+      .svc-card::before{
+        content:"";position:absolute;top:0;left:0;height:3px;width:0;z-index:3;
+        background:linear-gradient(90deg,var(--honey),var(--steel));
+        transition:width .7s cubic-bezier(.19,1,.22,1);
+      }
+      .svc-card:hover{transform:translateY(-7px);box-shadow:0 26px 54px rgba(30,40,48,.15)}
+      .svc-card:hover::before{width:100%}
+      .svc-media{position:relative;overflow:hidden;aspect-ratio:16/9.5;background:#d8d5cc}
+      .svc-media img{
+        width:100%;height:100%;object-fit:cover;
+        transition:transform 1.6s cubic-bezier(.19,1,.22,1);
+      }
+      .svc-card:hover .svc-media img{transform:scale(1.08)}
+      .svc-media::after{
+        content:"";position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(200deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 42%);
+      }
+      .svc-num{
+        position:absolute;top:12px;right:16px;z-index:2;
+        font-weight:200;font-size:2rem;line-height:1;color:#fff;
+        text-shadow:0 2px 14px rgba(10,20,28,.5);
+      }
+      .svc-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:8px;flex:1}
+      .svc-body h3{margin:0;font-size:1.24rem;font-weight:400;letter-spacing:.02em;line-height:1.3}
+      .svc-body p{margin:0;color:var(--ink-soft);font-size:.99rem}
+      .svc-wide{grid-column:span 2}
+      .svc-wide .svc-media{aspect-ratio:16/7.2}
+      @media (max-width:600px){.svc-wide{grid-column:span 1}.svc-wide .svc-media{aspect-ratio:16/9.5}}
+
+      /* ---------- PROJETOS ---------- */
+      .projects{background:linear-gradient(180deg,var(--concrete) 0%,#e4e1d8 55%,var(--concrete) 100%)}
+      .gallery{
+        margin-top:56px;display:grid;gap:16px;grid-auto-flow:dense;
+        grid-template-columns:repeat(4,1fr);grid-auto-rows:238px;
+      }
+      @media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:215px}}
+      @media (max-width:480px){.gallery{grid-auto-rows:195px}}
+      .g-item{position:relative;overflow:hidden;background:#d8d5cc;margin:0}
+      .g-item img,.g-item video{
+        width:100%;height:100%;object-fit:cover;
+        transition:transform 1.8s cubic-bezier(.19,1,.22,1);
+      }
+      .g-item:hover img,.g-item:hover video{transform:scale(1.08)}
+      .g-item::after{
+        content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,0);
+        pointer-events:none;transition:border-color .6s ease,inset .6s cubic-bezier(.19,1,.22,1);
+      }
+      .g-item:hover::after{border-color:rgba(255,255,255,.55);inset:9px}
+      .g-item figcaption{
+        position:absolute;inset:auto 0 0 0;padding:52px 18px 16px;color:#fff;z-index:2;
+        background:linear-gradient(180deg,transparent,rgba(16,22,27,.72));
+        font-size:.95rem;line-height:1.35;
+        transform:translateY(6px);transition:transform .6s cubic-bezier(.19,1,.22,1);
+      }
+      .g-item:hover figcaption{transform:translateY(0)}
+      .g-item figcaption b{display:block;font-weight:400;font-size:1.06rem;letter-spacing:.04em}
+      .g-item figcaption span{color:#eef1f2;font-size:.84rem;letter-spacing:.06em;font-weight:300}
+      .g-item figcaption .live{
+        display:inline-block;margin-bottom:7px;padding:3px 9px;
+        border:1px solid rgba(255,255,255,.6);border-radius:999px;
+        font-size:.62rem;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+      }
+      .g-wide{grid-column:span 2}
+      .g-tall{grid-row:span 2}
+      @media (max-width:480px){.g-tall{grid-row:span 1}}
+
+      /* ---------- CONTATO · FECHAMENTO ---------- */
+      .contact{padding:0;background:var(--surface)}
+      .finale{
+        position:relative;overflow:hidden;isolation:isolate;
+        padding:clamp(84px,12vh,128px) 0 clamp(120px,16vh,168px);
+        background:linear-gradient(165deg,#5d7d94 0%,var(--steel) 42%,#22384c 78%,var(--charcoal) 100%);
+        color:#fff;text-align:center;
+      }
+      .finale::after{
+        content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+        background:linear-gradient(180deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 40%,rgba(10,18,24,.22) 100%);
+      }
+      .finale-inner{position:relative;z-index:2;padding:0 20px}
+      .finale .kicker{color:#fff;text-shadow:0 1px 12px rgba(10,20,28,.45)}
+      .finale-name{
+        margin:0;font-weight:200;color:#fff;line-height:1.05;
+        font-size:clamp(2.6rem,9.5vw,6rem);letter-spacing:.24em;text-indent:.24em;
+        text-shadow:0 2px 34px rgba(10,20,28,.4);
+      }
+      .finale-sub{
+        margin:18px auto 0;max-width:520px;font-size:clamp(1rem,2.2vw,1.15rem);font-weight:300;
+        color:rgba(255,255,255,.94);text-shadow:0 1px 14px rgba(10,20,28,.55);
+      }
+      .finale-rule{width:56px;height:1px;background:rgba(255,255,255,.85);margin:30px auto 0}
+      .contact-grid{
+        position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+        max-width:1120px;margin:-84px auto 0;padding:0 20px;
+      }
+      @media (max-width:1020px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:860px){.contact-grid{margin-top:-64px}}
+      @media (max-width:560px){.contact-grid{grid-template-columns:1fr}}
+      .c-card{
+        background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+        border:1px solid rgba(255,255,255,.7);padding:38px 30px;text-align:center;
+        box-shadow:0 26px 56px rgba(30,40,48,.16);
+        transition:transform .55s cubic-bezier(.19,1,.22,1),box-shadow .55s cubic-bezier(.19,1,.22,1);
+      }
+      .c-card:hover{transform:translateY(-6px);box-shadow:0 32px 64px rgba(30,40,48,.20)}
+      .c-card .ic{width:29px;height:29px;margin:0 auto 16px;color:var(--steel)}
+      .c-card h3{margin:0 0 10px;font-size:1.22rem;font-weight:400;letter-spacing:.04em}
+      .c-card p{margin:0;color:var(--ink-soft)}
+      .c-card a{font-weight:400;text-decoration:none;border-bottom:1px solid var(--honey)}
+      .c-card a:hover{color:var(--steel)}
+      .contact-cta{
+        display:flex;flex-wrap:wrap;gap:12px;justify-content:center;
+        max-width:1120px;margin:40px auto 0;padding:0 20px clamp(76px,10vh,104px);
+      }
+      .btn-dark{
+        display:inline-flex;align-items:center;gap:10px;padding:14px 34px;min-height:48px;
+        background:var(--ink);color:#fff;text-decoration:none;
+        font-size:.84rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+        transition:opacity .3s,transform .3s;
+      }
+      .btn-dark:hover{opacity:.88;transform:translateY(-2px)}
+      .btn-line{
+        display:inline-flex;align-items:center;gap:10px;padding:14px 34px;min-height:48px;
+        background:transparent;color:var(--ink);text-decoration:none;border:1px solid var(--ink);
+        font-size:.84rem;letter-spacing:.22em;text-transform:uppercase;font-weight:400;
+        transition:background .3s,color .3s,transform .3s;
+      }
+      .btn-line:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+
+
+      footer{
+        background:var(--charcoal);color:rgba(255,255,255,.62);text-align:center;
+        padding:60px 20px 118px;font-size:.9rem;
+      }
+      footer .f-name{
+        font-size:clamp(1.5rem,4vw,2rem);font-weight:200;letter-spacing:.34em;text-indent:.34em;
+        color:#fff;margin:0 0 14px;
+      }
+      footer .f-rule{width:56px;height:1px;background:var(--honey);margin:0 auto 20px;opacity:.85}
+      footer p{margin:4px 0}
+      footer a{color:#cfe0ec;text-decoration:none;border-bottom:1px solid rgba(207,224,236,.4)}
+      footer a:hover{color:#fff}
+      footer .credit{margin-top:20px;font-size:.76rem;color:rgba(255,255,255,.42)}
+
+      /* ---------- REVELAR SUAVE · PARTE DE BAIXO ---------- */
+      .rv{
+        opacity:0;transform:translateY(38px) scale(.985);
+        transition:opacity 1.05s cubic-bezier(.19,1,.22,1),transform 1.05s cubic-bezier(.19,1,.22,1);
+        transition-delay:var(--d,0s);
+      }
+      .rv.in{opacity:1;transform:none}
+      .rv-line{transform-origin:left center}
+      .no-io .rv{opacity:1;transform:none;transition:none}
+
+      /* ---------- BOTÃO DA MÚSICA DE FUNDO (DISCRETO & HARMÔNICO) ---------- */
+      .music-btn{
+        position:fixed;left:16px;bottom:16px;z-index:60;
+        display:inline-flex;align-items:center;gap:6px;
+        padding:5px 11px 5px 9px;border-radius:999px;cursor:pointer;
+        background:rgba(25,29,33,.28);color:rgba(255,255,255,.82);
+        border:1px solid rgba(196,169,114,.28);
+        box-shadow:0 2px 12px rgba(20,28,36,.08);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        font-family:"Jost",sans-serif;font-size:.58rem;font-weight:400;
+        letter-spacing:.16em;text-transform:uppercase;
+        opacity:.56;
+        transition:opacity .3s ease,background .3s ease,border-color .3s ease,box-shadow .3s ease;
+      }
+      .music-btn:hover,.music-btn:focus-visible{opacity:.95;background:rgba(25,29,33,.56);border-color:rgba(196,169,114,.55);box-shadow:0 6px 18px rgba(20,28,36,.16)}
+      .music-btn svg{width:12px;height:12px;flex:none;color:rgba(212,185,130,.88)}
+      .music-btn .eq{display:none;align-items:flex-end;gap:1.5px;height:9px}
+      .music-btn .eq i{width:1.8px;background:rgba(212,185,130,.88);border-radius:2px;animation:eq .65s ease-in-out infinite}
+      .music-btn .eq i:nth-child(1){height:55%}
+      .music-btn .eq i:nth-child(2){height:100%;animation-delay:.18s}
+      .music-btn .eq i:nth-child(3){height:42%;animation-delay:.36s}
+      .music-btn .eq i:nth-child(4){height:78%;animation-delay:.54s}
+      @keyframes eq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+      .music-btn.playing .eq{display:inline-flex}
+      .music-btn.playing .note-ic{display:none}
+      @media (max-width:560px){.music-btn{left:12px;bottom:12px;padding:4px 9px 4px 8px;font-size:.54rem;gap:5px}}
+
+      .reveal{opacity:1}
+      .reveal.in{animation:rise .9s ease both}
+      @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+      @media (prefers-reduced-motion: reduce){
+        .g-item img,.g-item video,.svc-media img{transition:none}
+        .reveal.in{animation:none}
+        .seg.now .fill{transition:none}
+        .scene.active .scene-img{animation:none}
+        .hero-video{transition:none}
+        .music-btn .eq i{animation:none}
+        .suprema-media img{animation:none}
+        .svc-card,.c-card,.btn-dark,.btn-line{transition:none}
+        .rv{opacity:1;transform:none;transition:none}
+        html{scroll-behavior:auto}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======= CAPA · VÍDEO ======= -->
+    <header class="hero">
+      <video class="hero-video on" data-hero-video autoplay muted loop playsinline preload="auto" poster="assets/muse/image-01.jpg" aria-hidden="true">
+        <source src="assets/muse/asset-01.mp4" type="video/mp4" />
+      </video>
+      <video class="hero-video" data-hero-video muted loop playsinline preload="none" poster="assets/muse/image-02.jpg" aria-hidden="true">
+        <source src="assets/muse/asset-02.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-dots" id="heroDots"></div>
+      <div class="hero-top" aria-hidden="true">
+        <span>Vidraçaria</span>
+        <span>Montes Claros — MG</span>
+      </div>
+      <div class="hero-inner">
+        <p class="hero-city">Montes Claros · Minas Gerais</p>
+        <h1>VIDROMOC</h1>
+        <p class="hero-sub">Portas e janelas, box, guarda-corpos e fachadas em vidro temperado — no bairro Santa Lúcia, em Montes Claros.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#vantagens">O vidro em cena</a>
+          <a class="btn" href="#projetos">Ver projetos</a>
+          <a class="btn" href="tel:+553832131984">Ligar · (38) 3213-1984</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======= 05 VANTAGENS · SLIDESHOW CINEMATOGRÁFICO ======= -->
+    <section class="vantagens" id="vantagens">
+      <div class="wrap">
+        <p class="kicker reveal">O vidro em cena</p>
+        <h2 class="sec-title reveal">O vidro na arquitetura</h2>
+        <p class="sec-lead reveal">Do voo sobre a fachada ao detalhe do perfil: o vidro temperado em sequência.</p>
+      </div>
+      <div class="stage reveal" id="stage" role="region" aria-label="Apresentação: o vidro na arquitetura">
+        <!-- cena 1 -->
+        <div class="scene active" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-03.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-03.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">1. Estética Clean</p>
+            <p class="n-sub">Linha Suprema · perfis pretos, desenho limpo</p>
+          </div>
+        </div>
+        <!-- cena 2 -->
+        <div class="scene" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-04.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-04.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">2. Luz natural</p>
+            <p class="n-sub">Vãos inteiros em vidro temperado</p>
+          </div>
+        </div>
+        <!-- cena 3 -->
+        <div class="scene" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-05.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-05.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">3. Amplitude</p>
+            <p class="n-sub">Pele de vidro e guarda-corpo sem barreiras visuais</p>
+          </div>
+        </div>
+        <!-- cena 4 -->
+        <div class="scene" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-06.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-06.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">4. Segurança</p>
+            <p class="n-sub">Vidro temperado, de perto: espessura e resistência</p>
+          </div>
+        </div>
+        <!-- cena 5 -->
+        <div class="scene" data-scene>
+          <img class="scene-img" src="assets/muse/image-07.jpg" alt="" aria-hidden="true" />
+          <div class="scene-cap">
+            <p class="n-title">5. Valorização</p>
+            <p class="n-sub">Fachadas que refletem o céu e elevam o projeto</p>
+          </div>
+        </div>
+        <!-- cena 6 -->
+        <div class="scene" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-08.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-07.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">Transparência que protege</p>
+            <p class="n-sub">Guarda-corpo em vidro temperado</p>
+          </div>
+        </div>
+        <!-- cena 7 -->
+        <div class="scene" data-scene>
+          <img class="scene-img" src="assets/muse/image-09.jpg" alt="" aria-hidden="true" />
+          <div class="scene-cap">
+            <p class="n-title">Integração</p>
+            <p class="n-sub">A sala aberta para o jardim</p>
+          </div>
+        </div>
+        <!-- cena 8 -->
+        <div class="scene" data-scene>
+          <video muted loop playsinline preload="none" poster="assets/muse/image-10.jpg" aria-hidden="true">
+            <source src="assets/muse/asset-08.mp4" type="video/mp4" />
+          </video>
+          <div class="scene-cap">
+            <p class="n-title">Sob medida</p>
+            <p class="n-sub">Box de vidro temperado</p>
+          </div>
+        </div>
+        <!-- cena 9 -->
+        <div class="scene" data-scene>
+          <img class="scene-img" src="assets/muse/image-11.jpg" alt="" aria-hidden="true" />
+          <div class="scene-cap">
+            <p class="n-title">Convivência</p>
+            <p class="n-sub">Varanda gourmet fechada em vidro</p>
+          </div>
+        </div>
+        <!-- cena 10 -->
+        <div class="scene" data-scene>
+          <img class="scene-img" src="assets/muse/image-12.jpg" alt="" aria-hidden="true" />
+          <div class="scene-cap">
+            <p class="n-title">Claridade</p>
+            <p class="n-sub">Janelas Linha Suprema</p>
+          </div>
+        </div>
+        <!-- cena 11 -->
+        <div class="scene" data-scene>
+          <img class="scene-img" src="assets/muse/image-13.jpg" alt="" aria-hidden="true" />
+          <div class="scene-cap">
+            <p class="n-title">Acabamento</p>
+            <p class="n-sub">Perfis pretos, desenho limpo</p>
+          </div>
+        </div>
+        <!-- cartão final -->
+        <div class="scene scene-final" data-scene>
+          <div class="final-inner">
+            <p class="f-name">VIDROMOC</p>
+            <div class="f-rule" aria-hidden="true"></div>
+            <p>Montes Claros · Minas Gerais</p>
+            <p class="f-tel">(38) 3213-1984 · WhatsApp (38) 99873-2200</p>
+          </div>
+        </div>
+        <!-- progresso e controles -->
+        <div class="stage-ui">
+          <div class="segments" id="segments" role="tablist" aria-label="Cenas"></div>
+          <div class="stage-controls">
+            <span class="stage-count" id="stageCount">01 / 12</span>
+            <div class="stage-btns">
+              <button class="sbtn" id="prevScene" type="button" aria-label="Cena anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              </button>
+              <button class="sbtn" id="playPause" type="button" aria-label="Pausar apresentação">
+                <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+                <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+              <button class="sbtn" id="nextScene" type="button" aria-label="Próxima cena">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= LINHA SUPREMA ======= -->
+    <section class="suprema" id="suprema">
+      <div class="wrap">
+        <p class="kicker rv">Produto-estrela</p>
+        <h2 class="sec-title rv" style="--d:.08s">Linha Suprema</h2>
+        <p class="sec-lead rv" style="--d:.16s">Portas e janelas em vidro temperado com perfis pretos, de correr e de abrir, em até três folhas.</p>
+        <div class="suprema-grid">
+          <figure class="suprema-media rv" style="margin:0">
+            <img src="assets/muse/image-14.jpg" alt="Porta de correr Linha Suprema em vidro com perfis pretos dividindo a sala de estar" loading="lazy" />
+            <span class="suprema-chip">De correr · de abrir · até 3 folhas</span>
+          </figure>
+          <div class="suprema-copy rv" style="--d:.14s">
+            <h3>O vidro que desliza e some no vão.</h3>
+            <p>Na Linha Suprema, o vidro temperado desliza sobre perfis pretos de desenho limpo e ocupa o vão inteiro — de correr ou de abrir, em duas ou três folhas.</p>
+            <p>Portas e janelas sob medida, projetadas e instaladas pela equipe da Vidromoc em Montes Claros e região.</p>
+            <ul class="specs">
+              <li><b>Sistema</b><span>De correr e de abrir</span></li>
+              <li><b>Folhas</b><span>Até 3 folhas</span></li>
+              <li><b>Perfis</b><span>Pretos, Linha Suprema</span></li>
+              <li><b>Vidro</b><span>Temperado, sob medida</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= SERVIÇOS ======= -->
+    <section class="services" id="servicos">
+      <div class="wrap">
+        <p class="kicker rv">O que fazemos</p>
+        <h2 class="sec-title rv" style="--d:.08s">Serviços</h2>
+        <div class="divider rv" style="--d:.16s" aria-hidden="true"></div>
+        <ol class="svc-grid">
+          <li class="svc-card svc-wide rv">
+            <div class="svc-media">
+              <img src="assets/muse/image-15.webp" alt="Porta de vidro temperado Linha Suprema de três folhas com perfis pretos" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">01</span>
+            </div>
+            <div class="svc-body">
+              <h3>Portas e janelas Linha Suprema</h3>
+              <p>Vidro temperado de correr e de abrir, em até três folhas, com perfis pretos — o produto-estrela da casa.</p>
+            </div>
+          </li>
+          <li class="svc-card rv" style="--d:.08s">
+            <div class="svc-media">
+              <img src="assets/muse/image-16.jpg" alt="Box de vidro temperado em banheiro moderno com nichos" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">02</span>
+            </div>
+            <div class="svc-body">
+              <h3>Box de vidro temperado</h3>
+              <p>Box para banheiro sob medida, com a transparência e a leveza que o ambiente pede.</p>
+            </div>
+          </li>
+          <li class="svc-card rv">
+            <div class="svc-media">
+              <img src="assets/muse/image-17.jpg" alt="Guarda-corpo de vidro temperado em mezanino de pé-direito duplo" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">03</span>
+            </div>
+            <div class="svc-body">
+              <h3>Guarda-corpo em vidro temperado</h3>
+              <p>Proteção para escadas, sacadas e mezaninos sem esconder a vista nem pesar no projeto.</p>
+            </div>
+          </li>
+          <li class="svc-card rv" style="--d:.08s">
+            <div class="svc-media">
+              <img src="assets/muse/image-18.webp" alt="Pele de vidro de prédio moderno refletindo o céu e as nuvens" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">04</span>
+            </div>
+            <div class="svc-body">
+              <h3>Pele de vidro</h3>
+              <p>Fachadas espelhadas que refletem o céu e dão ao prédio uma presença inteiramente nova.</p>
+            </div>
+          </li>
+          <li class="svc-card rv" style="--d:.16s">
+            <div class="svc-media">
+              <img src="assets/muse/image-19.webp" alt="Porta ripada preta com faixa amadeirada e fechadura eletrônica" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">05</span>
+            </div>
+            <div class="svc-body">
+              <h3>Porta ripada preta</h3>
+              <p>Porta ripada em preto com fechadura eletrônica — entrada com presença e tecnologia.</p>
+            </div>
+          </li>
+          <li class="svc-card rv">
+            <div class="svc-media">
+              <img src="assets/muse/image-20.png" alt="Porta em vidro temperado com vinil amadeirado em corredor moderno" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">06</span>
+            </div>
+            <div class="svc-body">
+              <h3>Porta com vinil amadeirado</h3>
+              <p>Vidro temperado com vinil de textura amadeirada: o calor da madeira, a leveza do vidro.</p>
+            </div>
+          </li>
+          <li class="svc-card svc-wide rv" style="--d:.08s">
+            <div class="svc-media">
+              <img src="assets/muse/image-21.webp" alt="Bancada de pia com tampo de vidro em banheiro moderno com duas cubas" loading="lazy" />
+              <span class="svc-num" aria-hidden="true">07</span>
+            </div>
+            <div class="svc-body">
+              <h3>Fechamento de pia em vidro</h3>
+              <p>Fechamento de pia em vidro temperado com vinil, para banheiros e lavabos sob medida.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ======= PROJETOS ======= -->
+    <section class="projects" id="projetos">
+      <div class="wrap">
+        <p class="kicker rv">Trabalhos</p>
+        <h2 class="sec-title rv" style="--d:.08s">Projetos</h2>
+        <p class="sec-lead rv" style="--d:.16s">Uma seleção do que sai da Vidromoc, em Montes Claros e região.</p>
+        <div class="divider rv" style="--d:.22s" aria-hidden="true"></div>
+        <div class="gallery">
+          <figure class="g-item g-wide rv">
+            <img src="assets/muse/image-22.webp" alt="Janela de vidro temperado Linha Suprema com perfis pretos em fachada de casa" loading="lazy" />
+            <figcaption><b>Janela Linha Suprema</b><span>Fachada residencial · perfis pretos</span></figcaption>
+          </figure>
+          <figure class="g-item rv" style="--d:.08s">
+            <img src="assets/muse/image-23.jpg" alt="Escada com guarda-corpo de vidro temperado e degraus de madeira em casa de pé-direito duplo" loading="lazy" />
+            <figcaption><b>Guarda-corpo em escada</b><span>Vidro temperado</span></figcaption>
+          </figure>
+          <figure class="g-item rv" style="--d:.16s">
+            <img src="assets/muse/image-24.jpg" alt="Banheiro com box de vidro temperado até o teto e espelho amplo sobre a bancada" loading="lazy" />
+            <figcaption><b>Banheiro sob medida</b><span>Box e espelho em vidro</span></figcaption>
+          </figure>
+          <figure class="g-item g-wide rv">
+            <img src="assets/muse/image-25.jpg" alt="Fachada comercial em pele de vidro refletindo o céu e as nuvens" loading="lazy" />
+            <figcaption><b>Fachada comercial</b><span>Pele de vidro</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CONTATO · FECHAMENTO CINEMATOGRÁFICO ======= -->
+    <section class="contact" id="contato">
+      <div class="finale">
+        <div class="finale-inner">
+          <p class="kicker rv">Visite-nos</p>
+          <p class="finale-name rv" style="--d:.1s">VIDROMOC</p>
+          <p class="finale-sub rv" style="--d:.2s">Vidro temperado sob medida, projetado e instalado pela nossa equipe.</p>
+          <div class="finale-rule rv" style="--d:.28s" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="c-card rv">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <h3>Endereço</h3>
+          <p>Av. Cel. Luiz Maia, 1499<br />Santa Lúcia — Montes Claros/MG<br />CEP 39401-486</p>
+        </div>
+        <div class="c-card rv" style="--d:.1s">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <h3>Telefone e WhatsApp</h3>
+          <p>Fixo: <a href="tel:+553832131984">(38) 3213-1984</a></p>
+          <p style="margin-top:8px">WhatsApp: <a href="https://wa.me/5538998732200?text=Ol%C3%A1%2C%20Vidromoc!%20Vim%20pelo%20site." target="_blank" rel="noopener">(38) 99873-2200</a></p>
+          <p style="margin-top:8px">Ligue ou chame no WhatsApp.</p>
+        </div>
+        <div class="c-card rv" style="--d:.2s">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <h3>E-mail</h3>
+          <p><a href="mailto:vidromoc@yahoo.com.br">vidromoc@yahoo.com.br</a></p>
+          <p style="margin-top:8px">Atendimento: Neide Maria</p>
+        </div>
+        <div class="c-card rv" style="--d:.3s">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".8" fill="currentColor"/></svg>
+          <h3>Instagram</h3>
+          <p><a href="https://www.instagram.com/vidromoc/" target="_blank" rel="noopener">@vidromoc</a></p>
+          <p style="margin-top:8px">Acompanhe os projetos no feed.</p>
+        </div>
+      </div>
+      <div class="contact-cta rv">
+        <a class="btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Cel.+Luiz+Maia,+1499,+Santa+L%C3%BAcia,+Montes+Claros,+MG,+39401-486" target="_blank" rel="noopener">Traçar rota até a loja</a>
+        <a class="btn-line" href="tel:+553832131984">Ligar · (38) 3213-1984</a>
+      </div>
+    </section>
+
+    <footer>
+      <p class="f-name">VIDROMOC</p>
+      <div class="f-rule" aria-hidden="true"></div>
+      <p>Vidromoc — Neide Maria</p>
+      <p>Av. Cel. Luiz Maia, 1499 — Santa Lúcia — Montes Claros/MG · CEP 39401-486</p>
+      <p><a href="tel:+553832131984">(38) 3213-1984</a> · WhatsApp <a href="https://wa.me/5538998732200?text=Ol%C3%A1%2C%20Vidromoc!%20Vim%20pelo%20site." target="_blank" rel="noopener">(38) 99873-2200</a> · <a href="https://www.instagram.com/vidromoc/" target="_blank" rel="noopener">@vidromoc</a></p>
+      <p><a href="mailto:vidromoc@yahoo.com.br">vidromoc@yahoo.com.br</a></p>
+      <p>CNPJ: 02.617.134/0001-70</p>
+    </footer>
+
+    <!-- botão flutuante direto pro WhatsApp -->
+    <a class="wa-float" href="https://wa.me/5538998732200?text=Ol%C3%A1%2C%20Vidromoc!%20Vim%20pelo%20site." target="_blank" rel="noopener" aria-label="WhatsApp da Vidromoc">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- botão da música de fundo: eletrônica suave, começa com o site (ou no 1º toque/rolagem) -->
+    <button class="music-btn" id="musicBtn" type="button" aria-label="Ligar a música de fundo" aria-pressed="false">
+      <svg class="note-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="musicLabel">Ouvir música</span>
+    </button>
+
+    <script>
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- Vídeos ambientes: respeitar movimento reduzido ---------- */
+        if(reduced){
+          document.querySelectorAll('video[autoplay]').forEach(function(v){
+            v.removeAttribute('autoplay');
+            v.pause();
+          });
+        }
+
+        /* ---------- Slideshow · 05 vantagens (5s por cena, cortes secos) ---------- */
+        var stage = document.getElementById('stage');
+        var scenes = Array.prototype.slice.call(stage.querySelectorAll('[data-scene]'));
+        var segWrap = document.getElementById('segments');
+        var countEl = document.getElementById('stageCount');
+        var btnPrev = document.getElementById('prevScene');
+        var btnNext = document.getElementById('nextScene');
+        var btnPlay = document.getElementById('playPause');
+        var iconPlay = document.getElementById('iconPlay');
+        var iconPause = document.getElementById('iconPause');
+        var SCENE_MS = 5000;
+        var current = 0;
+        var playing = !reduced;
+        var inView = false;
+        var timer = null;
+
+        var segs = scenes.map(function(_, i){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'seg';
+          b.setAttribute('role', 'tab');
+          b.setAttribute('aria-label', 'Cena ' + (i + 1) + ' de ' + scenes.length);
+          var f = document.createElement('span');
+          f.className = 'fill';
+          b.appendChild(f);
+          b.addEventListener('click', function(){ goTo(i); restart(); });
+          segWrap.appendChild(b);
+          return b;
+        });
+
+        function pad(n){ return (n < 10 ? '0' : '') + n; }
+
+        function render(){
+          scenes.forEach(function(s, i){
+            var active = i === current;
+            s.classList.toggle('active', active);
+            var v = s.querySelector('video');
+            if(v){
+              if(active && inView && !reduced){
+                v.currentTime = 0;
+                var p = v.play();
+                if(p && p.catch) p.catch(function(){});
+              } else {
+                v.pause();
+              }
+            }
+          });
+          segs.forEach(function(sg, i){
+            sg.classList.toggle('done', i < current);
+            sg.classList.toggle('now', i === current && playing && inView);
+            if(i === current && !(playing && inView)){
+              sg.querySelector('.fill').style.width = '100%';
+            } else if(i === current){
+              sg.querySelector('.fill').style.width = '';
+            }
+          });
+          countEl.textContent = pad(current + 1) + ' / ' + pad(scenes.length);
+          iconPlay.style.display = playing ? 'none' : '';
+          iconPause.style.display = playing ? '' : 'none';
+          btnPlay.setAttribute('aria-label', playing ? 'Pausar apresentação' : 'Retomar apresentação');
+        }
+
+        function goTo(i){
+          current = (i + scenes.length) % scenes.length;
+          render();
+        }
+        function clearTimer(){ if(timer){ clearTimeout(timer); timer = null; } }
+        function restart(){
+          clearTimer();
+          if(playing && inView && !reduced){
+            timer = setTimeout(function(){ goTo(current + 1); restart(); }, SCENE_MS);
+          }
+          render();
+        }
+
+        btnPrev.addEventListener('click', function(){ goTo(current - 1); restart(); });
+        btnNext.addEventListener('click', function(){ goTo(current + 1); restart(); });
+        btnPlay.addEventListener('click', function(){
+          playing = !playing;
+          restart();
+        });
+
+        if('IntersectionObserver' in window){
+          var sio = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              var was = inView;
+              inView = e.isIntersecting;
+              if(inView !== was) restart(); else render();
+            });
+          }, { threshold: 0.35 });
+          sio.observe(stage);
+        } else {
+          inView = true;
+          restart();
+        }
+        render();
+
+        /* ---------- Revelar ao rolar ---------- */
+        if('IntersectionObserver' in window){
+          var io = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+        } else {
+          document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+        }
+      })();
+    </script>
+
+    <script>
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- Revelar suave · seções da parte de baixo ---------- */
+        var rvEls = document.querySelectorAll('.rv');
+        if(reduced || !('IntersectionObserver' in window)){
+          document.documentElement.classList.add('no-io');
+        } else {
+          var rio = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              if(e.isIntersecting){ e.target.classList.add('in'); rio.unobserve(e.target); }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+          rvEls.forEach(function(el){ rio.observe(el); });
+        }
+
+        /* ---------- Capa: cenas de vídeo se alternando, sem repetir ---------- */
+        var heroVids = Array.prototype.slice.call(document.querySelectorAll('[data-hero-video]'));
+        var heroDotsWrap = document.getElementById('heroDots');
+        var HERO_MS = 9000;
+        var heroIdx = 0;
+        var heroTimer = null;
+        var heroVisible = true;
+
+        var heroDots = heroVids.map(function(_, i){
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'hero-dot' + (i === 0 ? ' on' : '');
+          b.setAttribute('aria-label', 'Cena ' + (i + 1) + ' da capa');
+          b.addEventListener('click', function(){ heroGo(i); heroRestart(); });
+          if(heroDotsWrap) heroDotsWrap.appendChild(b);
+          return b;
+        });
+
+        function heroShow(i){
+          heroVids.forEach(function(v, j){
+            var on = j === i;
+            v.classList.toggle('on', on);
+            if(on){
+              v.muted = true;
+              if(v.readyState < 2){ try{ v.load(); }catch(e){} }
+              var p = v.play();
+              if(p && p.catch) p.catch(function(){});
+            } else {
+              v.pause();
+            }
+          });
+          heroDots.forEach(function(d, j){ d.classList.toggle('on', j === i); });
+        }
+        function heroGo(i){
+          heroIdx = (i + heroVids.length) % heroVids.length;
+          heroShow(heroIdx);
+          /* pré-carrega a próxima cena */
+          var nxt = heroVids[(heroIdx + 1) % heroVids.length];
+          if(nxt && nxt.readyState < 2){ try{ nxt.load(); }catch(e){} }
+        }
+        function heroClear(){ if(heroTimer){ clearInterval(heroTimer); heroTimer = null; } }
+        function heroRestart(){
+          heroClear();
+          if(reduced || heroVids.length < 2 || !heroVisible) return;
+          heroTimer = setInterval(function(){ heroGo(heroIdx + 1); }, HERO_MS);
+        }
+        if(heroVids.length){
+          if(!reduced){
+            heroShow(0);
+            heroRestart();
+            document.addEventListener('visibilitychange', function(){
+              if(document.hidden){ heroClear(); heroVids.forEach(function(v){ v.pause(); }); }
+              else if(heroVisible){ heroShow(heroIdx); heroRestart(); }
+            });
+            if('IntersectionObserver' in window){
+              var hio = new IntersectionObserver(function(entries){
+                entries.forEach(function(e){
+                  heroVisible = e.isIntersecting;
+                  if(heroVisible){ heroShow(heroIdx); heroRestart(); }
+                  else { heroClear(); heroVids.forEach(function(v){ v.pause(); }); }
+                });
+              }, { threshold: 0.08 });
+              hio.observe(heroVids[0]);
+            }
+          }
+        }
+
+        /* ---------- Vídeos da parte de baixo: só tocam quando visíveis ---------- */
+        var ambient = document.querySelectorAll('video[data-ambient]');
+        if(reduced || !('IntersectionObserver' in window)){
+          ambient.forEach(function(v){ v.removeAttribute('autoplay'); });
+        } else {
+          var vio = new IntersectionObserver(function(entries){
+            entries.forEach(function(e){
+              var v = e.target;
+              if(e.isIntersecting){
+                var p = v.play();
+                if(p && p.catch) p.catch(function(){});
+              } else {
+                v.pause();
+              }
+            });
+          }, { threshold: 0.22 });
+          ambient.forEach(function(v){ vio.observe(v); });
+        }
+
+        /* ---------- Parallax suave nos vídeos das faixas ---------- */
+        if(!reduced){
+          var bands = Array.prototype.slice.call(document.querySelectorAll('.plx'));
+          if(bands.length){
+            var ticking = false;
+            function update(){
+              ticking = false;
+              bands.forEach(function(band){
+                var r = band.getBoundingClientRect();
+                if(r.bottom < 0 || r.top > window.innerHeight) return;
+                var v = band.querySelector('[data-plx-video]');
+                if(!v) return;
+                var progress = (r.top + r.height / 2 - window.innerHeight / 2) / (window.innerHeight / 2 + r.height / 2);
+                var shift = Math.max(-1, Math.min(1, progress)) * -26;
+                v.style.transform = 'translateY(' + shift.toFixed(1) + 'px)';
+              });
+            }
+            function onScroll(){
+              if(!ticking){ ticking = true; window.requestAnimationFrame(update); }
+            }
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onScroll);
+            update();
+          }
+        }
+      })();
+    </script>
+
+    <script>
+      (function(){
+        "use strict";
+        /* ---------- Música de fundo: eletrônica suave, AUDÍVEL e sincronizada ----------
+           Começa junto com o site. Se o navegador bloquear o autoplay com som,
+           começa na primeira interação (toque, clique, tecla ou rolagem) —
+           sem a pessoa precisar procurar o botão.
+           Sincronia: 120 BPM -> batida a cada 0,5s. A troca de cena do slideshow
+           (5s = 10 batidas) e da capa (9s = 18 batidas) cai sempre exatamente
+           numa batida, e a troca de acorde acontece a cada 5s, junto com a
+           troca de cena do slideshow. A fase da batida é travada no relógio
+           da página, então mesmo começando no primeiro toque ela entra no ritmo.
+           Volume: bem baixinho, só um fundo suave mas ainda audível (master ~0,24 com compressor) —
+           kick, baixo, pad, hats e arpejo, nada de som sintetizado inaudível. */
+        var btn = document.getElementById('musicBtn');
+        var label = document.getElementById('musicLabel');
+        if(!btn) return;
+
+        var PAGE_START = (window.performance && performance.now) ? performance.now() : Date.now();
+        var BPM = 120;
+        var BEAT_MS = 60000 / BPM;          /* 500ms */
+        var STEP_MS = BEAT_MS / 2;          /* colcheia: 250ms */
+        var CHORD_MS = 5000;                /* = duração de cada cena do slideshow */
+        var STEPS_PER_CHORD = CHORD_MS / STEP_MS; /* 20 */
+
+        /* Progressão: Cmaj9 · Am9 · Fmaj9 · G(add9) — frequências dos acordes (pad) */
+        var CHORDS = [
+          [130.81, 164.81, 196.00, 246.94, 293.66],
+          [110.00, 130.81, 164.81, 196.00, 246.94],
+          [ 87.31, 110.00, 130.81, 164.81, 196.00],
+          [ 98.00, 123.47, 146.83, 196.00, 220.00]
+        ];
+        var ROOTS = [65.41, 55.00, 43.65, 49.00]; /* baixo: C2 · A1 · F1 · G1 */
+
+        var ctx = null, master = null, padBus = null, delaySend = null, noiseBuf = null;
+        var playing = false;      /* tocando de verdade (contexto rodando) */
+        var wantPlay = true;      /* intenção: ligar com o site; botão desliga/liga */
+        var userStopped = false;  /* pessoa desligou no botão: não religar sozinho */
+        var schedTimer = null, nextStepTime = 0, globalStep = 0, lastChord = -1;
+
+        function buildGraph(){
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if(!AC) return false;
+          ctx = new AC();
+          var comp = ctx.createDynamicsCompressor();
+          comp.threshold.value = -16; comp.knee.value = 22; comp.ratio.value = 8;
+          comp.attack.value = 0.004; comp.release.value = 0.24;
+          comp.connect(ctx.destination);
+          master = ctx.createGain();
+          master.gain.value = 0;
+          master.connect(comp);
+          var lp = ctx.createBiquadFilter();
+          lp.type = 'lowpass'; lp.frequency.value = 5200; lp.Q.value = 0.3;
+          lp.connect(master);
+          padBus = lp;
+          var delay = ctx.createDelay(1.0); delay.delayTime.value = 0.375; /* 3 colcheias: eco no ritmo */
+          var fb = ctx.createGain(); fb.gain.value = 0.34;
+          var wet = ctx.createGain(); wet.gain.value = 0.42;
+          delay.connect(fb); fb.connect(delay);
+          delay.connect(wet); wet.connect(master);
+          delaySend = delay;
+          noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 0.5, ctx.sampleRate);
+          var d = noiseBuf.getChannelData(0);
+          for(var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+          return true;
+        }
+
+        function kick(t){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(148, t);
+          o.frequency.exponentialRampToValueAtTime(42, t + 0.11);
+          g.gain.setValueAtTime(0.85, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+          o.connect(g); g.connect(master);
+          o.start(t); o.stop(t + 0.3);
+        }
+        function hat(t, open){
+          var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+          var hp = ctx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7200;
+          var g = ctx.createGain();
+          var peak = open ? 0.13 : 0.09, dur = open ? 0.22 : 0.055;
+          g.gain.setValueAtTime(peak, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+          src.connect(hp); hp.connect(g); g.connect(master);
+          src.start(t); src.stop(t + dur + 0.02);
+        }
+        function bassNote(t, f){
+          var o = ctx.createOscillator(), g = ctx.createGain(), fl = ctx.createBiquadFilter();
+          o.type = 'triangle'; o.frequency.value = f;
+          fl.type = 'lowpass'; fl.frequency.value = 620;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.34, t + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.44);
+          o.connect(fl); fl.connect(g); g.connect(master);
+          o.start(t); o.stop(t + 0.5);
+        }
+        function padChord(freqs, t, dur){
+          freqs.forEach(function(f, i){
+            var g = ctx.createGain();
+            var peak = i === 0 ? 0.105 : 0.075;
+            g.gain.setValueAtTime(0, t);
+            g.gain.linearRampToValueAtTime(peak, t + 0.9);
+            g.gain.setValueAtTime(peak, t + dur - 0.9);
+            g.gain.linearRampToValueAtTime(0, t + dur + 0.15);
+            g.connect(padBus);
+            [0, 3].forEach(function(det){
+              var o = ctx.createOscillator();
+              o.type = i === 0 ? 'sine' : 'triangle';
+              o.frequency.value = f; o.detune.value = det;
+              o.connect(g); o.start(t); o.stop(t + dur + 0.3);
+            });
+          });
+        }
+        function pluck(t, f){
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.13, t + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.52);
+          o.connect(g); g.connect(master); g.connect(delaySend);
+          o.start(t); o.stop(t + 0.6);
+        }
+        function transitionSwell(t){
+          /* brilho suave exatamente na troca de cena/acorde */
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.type = 'sine'; o.frequency.value = 1046.50;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(0.055, t + 0.05);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 1.1);
+          o.connect(g); g.connect(master); g.connect(delaySend);
+          o.start(t); o.stop(t + 1.2);
+        }
+
+        function scheduleStep(step, t){
+          var inChord = step % STEPS_PER_CHORD;
+          var chordIdx = Math.floor(step / STEPS_PER_CHORD) % CHORDS.length;
+          if(inChord === 0){
+            padChord(CHORDS[chordIdx], t, CHORD_MS / 1000);
+            transitionSwell(t);
+          }
+          var isBeat = (step % 2 === 0);
+          if(isBeat) kick(t);                                   /* batida: 120 BPM */
+          else hat(t, step % 8 === 7);                          /* contratempo */
+          if(isBeat) bassNote(t, ROOTS[chordIdx] * ((step % 8 === 6) ? 1.5 : 1));
+          if(step % 2 === 1 || step % 4 === 0){                  /* arpejo no ritmo */
+            var tones = CHORDS[chordIdx];
+            var seq = [2, 3, 4, 3];
+            var tone = tones[seq[Math.floor(step / 2) % 4]] * 2;
+            pluck(t, tone);
+          }
+          /* pulso visual do botão na batida */
+          if(isBeat){
+            var delayMs = Math.max(0, (t - ctx.currentTime) * 1000);
+            setTimeout(function(){
+              if(!playing) return;
+              btn.style.transform = 'scale(1.045)';
+              setTimeout(function(){ btn.style.transform = ''; }, 130);
+            }, delayMs);
+          }
+        }
+
+        function scheduler(){
+          if(!playing || !ctx) return;
+          while(nextStepTime < ctx.currentTime + 0.14){
+            scheduleStep(globalStep, nextStepTime);
+            nextStepTime += STEP_MS / 1000;
+            globalStep++;
+          }
+        }
+
+        function setBtn(on){
+          btn.classList.toggle('playing', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          btn.setAttribute('aria-label', on ? 'Desligar a música de fundo' : 'Ligar a música de fundo');
+          label.textContent = on ? 'Música tocando' : 'Ouvir música';
+        }
+
+        function startMusic(){
+          if(playing) return;
+          if(!ctx && !buildGraph()) { setBtn(false); return; }
+          var begin = function(){
+            if(!ctx || ctx.state !== 'running'){ armAutoStart(); return; }
+            /* fase travada no relógio da página: próxima batida alinhada às cenas */
+            var nowMs = (window.performance && performance.now) ? performance.now() : Date.now();
+            var elapsed = nowMs - PAGE_START;
+            globalStep = Math.ceil(elapsed / STEP_MS);
+            var waitSteps = globalStep * STEP_MS - elapsed;
+            playing = true; wantPlay = true;
+            var t = ctx.currentTime;
+            master.gain.cancelScheduledValues(t);
+            master.gain.setValueAtTime(master.gain.value, t);
+            master.gain.linearRampToValueAtTime(0.24, t + 1.4); /* bem baixinho: fundo suave, ainda audível */
+            nextStepTime = t + 0.06 + waitSteps / 1000;
+            if(schedTimer) clearInterval(schedTimer);
+            schedTimer = setInterval(scheduler, 27);
+            scheduler();
+            setBtn(true);
+          };
+          if(ctx.state === 'suspended'){
+            var p = ctx.resume();
+            if(p && p.then) p.then(begin).catch(function(){ armAutoStart(); });
+            else begin();
+          } else begin();
+        }
+
+        function stopMusic(){
+          playing = false; wantPlay = false;
+          if(schedTimer){ clearInterval(schedTimer); schedTimer = null; }
+          if(ctx && master){
+            var t = ctx.currentTime;
+            master.gain.cancelScheduledValues(t);
+            master.gain.setValueAtTime(master.gain.value, t);
+            master.gain.linearRampToValueAtTime(0, t + 0.6);
+            var c = ctx;
+            setTimeout(function(){ if(!playing && c.state === 'running') c.suspend(); }, 750);
+          }
+          setBtn(false);
+        }
+
+        /* Autoplay bloqueado? Começa na 1ª interação — toque, clique, tecla ou rolagem. */
+        var armed = false;
+        function armAutoStart(){
+          if(armed || playing || userStopped) return;
+          armed = true;
+          var events = ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'wheel', 'scroll'];
+          function kickStart(){
+            events.forEach(function(ev){ window.removeEventListener(ev, kickStart, true); document.removeEventListener(ev, kickStart, true); });
+            armed = false;
+            if(wantPlay && !userStopped) startMusic();
+          }
+          events.forEach(function(ev){
+            window.addEventListener(ev, kickStart, { capture: true, passive: true });
+            document.addEventListener(ev, kickStart, { capture: true, passive: true });
+          });
+        }
+
+        btn.addEventListener('click', function(e){
+          e.stopPropagation();
+          if(playing){ userStopped = true; stopMusic(); }
+          else { userStopped = false; startMusic(); }
+        });
+
+        /* Começa junto com o site */
+        startMusic();
+        if(!playing) armAutoStart();
+        document.addEventListener('visibilitychange', function(){
+          if(!document.hidden && wantPlay && !userStopped && !playing) startMusic();
+        });
+      })();
+    </script>
+  </body>
+</html>

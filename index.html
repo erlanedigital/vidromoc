@@ -4,7 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="data:," />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="admin.css" />
     <title>Vidromoc — Vidraçaria em Montes Claros/MG</title>
     <meta name="description" content="Vidromoc — vidraçaria no bairro Santa Lúcia, Montes Claros/MG. Portas e janelas Linha Suprema, box, guarda-corpo, pele de vidro e portas especiais em vidro temperado. WhatsApp (38) 99873-2200." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -834,6 +835,9 @@
 
     <footer>
       <p class="f-name">VIDROMOC</p>
+      <button type="button" id="vidroAdminTrigger" class="adm-logo-trigger" aria-label="Painel Administrativo" title="Acesso Administrativo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+      </button>
       <div class="f-rule" aria-hidden="true"></div>
       <p>Vidromoc — Neide Maria</p>
       <p>Av. Cel. Luiz Maia, 1499 — Santa Lúcia — Montes Claros/MG · CEP 39401-486</p>
@@ -1362,5 +1366,6 @@
         });
       })();
     </script>
+    <script src="admin.js" defer></script>
   </body>
 </html>
